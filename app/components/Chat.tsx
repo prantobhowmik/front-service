@@ -97,13 +97,13 @@ export default function Chat() {
   };
 
   return (
-    <Card className="w-full max-w-md mx-auto">
+    <Card className="w-full max-w-md mx-auto flex flex-col">
       <CardHeader>
-        <CardTitle>Chat</CardTitle>
+        <CardTitle>কাশেম</CardTitle>
       </CardHeader>
 
       <CardContent className="p-0">
-        <ScrollArea className="h-80 p-4">
+        <ScrollArea className="h-[80vh] p-4">
           <div ref={scrollRef} className="flex flex-col gap-4 h-full overflow-y-auto">
             {messages.map((msg, idx) => (
               <div
@@ -133,19 +133,6 @@ export default function Chat() {
                 </div>
               </div>
             ))}
-            {isTyping && (
-              <div className="flex items-end gap-2">
-                <Avatar className="w-8 h-8">
-                  <AvatarImage
-                      src="https://github.com/evilrabbit.png"
-                      alt="@evilrabbit"
-                    />
-                </Avatar>
-                <div className="rounded-lg px-3 py-2 text-sm bg-muted text-muted-foreground animate-pulse">
-                  Typing...
-                </div>
-              </div>
-            )}
           </div>
         </ScrollArea>
       </CardContent>
